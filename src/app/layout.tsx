@@ -121,16 +121,6 @@ export default function RootLayout({
             align-items: center;
             justify-content: center;
           }
-          /* Liten blinkande stjärn-badge på boten (syns på mobil) */
-          .ava-mobile-sparkle {
-            display: none;
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            animation: avaTwinkle 2s ease-in-out infinite;
-            pointer-events: none;
-            filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.7));
-          }
           .ava-eye {
             transform-origin: center;
             animation: avaBlink 4s infinite;
@@ -145,8 +135,7 @@ export default function RootLayout({
             display: none;
           }
           #ava-launcher.is-open .ava-icon-bot,
-          #ava-launcher.is-open .ava-tooltip,
-          #ava-launcher.is-open .ava-mobile-sparkle {
+          #ava-launcher.is-open .ava-tooltip {
             display: none !important;
           }
           #ava-launcher.is-open .ava-icon-close {
@@ -209,29 +198,28 @@ export default function RootLayout({
             background: rgba(56, 189, 248, 0.25);
           }
 
-          /* Mobilanpassning */
+          /* Mobilanpassning - behåll "Chat with Ava" + blinkande stjärnor över sidfoten */
           @media (max-width: 640px) {
             #ava-launcher {
-              bottom: 16px;
-              right: 16px;
+              bottom: 42px;
+              right: 14px;
+              gap: 8px;
             }
             .ava-tooltip {
-              display: none;
-            }
-            .ava-mobile-sparkle {
-              display: block;
+              font-size: 12px;
+              padding: 6px 12px;
             }
             .ava-bot-circle {
-              width: 52px;
-              height: 52px;
+              width: 50px;
+              height: 50px;
             }
             #ava-chat-modal {
               right: 12px;
               left: 12px;
-              bottom: 80px;
+              bottom: 104px;
               width: auto;
-              height: 65dvh;
-              max-height: 500px;
+              height: 62dvh;
+              max-height: 480px;
             }
           }
         `}</style>
@@ -259,13 +247,8 @@ export default function RootLayout({
             </svg>
           </span>
           <div className="ava-bot-circle">
-            {/* Blinkande guldgula stjärnor uppe på boten i mobilläge */}
-            <svg className="ava-mobile-sparkle" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="#fde047" />
-              <path d="M19 14L19.9 17.1L23 18L19.9 18.9L19 22L18.1 18.9L15 18L18.1 17.1L19 14Z" fill="#fbbf24" />
-            </svg>
             {/* Bot-ikon (när chatten är stängd) */}
-            <svg className="ava-icon-bot" width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg className="ava-icon-bot" width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g className="ava-antenna">
                 <line x1="32" y1="14" x2="32" y2="6" stroke="#38bdf8" strokeWidth="3" strokeLinecap="round" />
                 <circle cx="32" cy="5" r="3.5" fill="#7dd3fc" />
