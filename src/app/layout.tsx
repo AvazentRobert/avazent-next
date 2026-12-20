@@ -106,8 +106,8 @@ export default function RootLayout({
             border-radius: 999px;
             font-size: 13px;
             font-weight: 600;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 12px rgba(56, 189, 248, 0.25);
+            border: 1px solid #38bdf8;
             white-space: nowrap;
             backdrop-filter: blur(8px);
             display: inline-flex;
