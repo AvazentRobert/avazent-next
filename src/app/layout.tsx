@@ -149,7 +149,7 @@ export default function RootLayout({
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
           }
 
-          /* Vår egen responsiva modal med flexbox (ingen overlap!) */
+          /* Vår egen responsiva modal */
           #ava-chat-modal {
             position: fixed;
             bottom: 96px;
@@ -164,27 +164,25 @@ export default function RootLayout({
             border: 1px solid rgba(255, 255, 255, 0.12);
             background: #141414;
             display: none;
-            flex-direction: column;
           }
           #ava-chat-modal.open {
-            display: flex;
-          }
-
-          /* Egen rubriklist på mobil så krysset aldrig täcker chatten */
-          #ava-mobile-header {
-            display: none;
+            display: block;
           }
 
           #ava-chat-body {
-            flex: 1;
-            min-height: 0;
             width: 100%;
+            height: 100%;
           }
           #ava-chat-body chat-messenger,
           #ava-chat-body chat-messenger-container {
             display: block;
             width: 100%;
             height: 100%;
+          }
+
+          /* Stäng-knapp uppe i högra hörnet (dold på dator, alltid överst på mobil) */
+          #ava-mobile-close {
+            display: none;
           }
 
           /* Mobilanpassning */
@@ -209,39 +207,31 @@ export default function RootLayout({
               top: 0;
               right: 0;
               left: 0;
-              bottom: auto;
+              bottom: 0;
               width: 100%;
               height: 100dvh;
               max-height: 100dvh;
               border-radius: 0;
               border: none;
             }
-            #ava-mobile-header {
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              height: 46px;
-              padding: 0 14px;
-              background: #0f172a;
-              border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-              color: #ffffff;
-              font-size: 15px;
-              font-weight: 600;
-              flex-shrink: 0;
-            }
             #ava-mobile-close {
-              width: 32px;
-              height: 32px;
+              display: flex !important;
+              position: fixed;
+              top: 10px;
+              right: 56px;
+              z-index: 99999;
+              width: 34px;
+              height: 34px;
               border-radius: 50%;
-              border: 1px solid rgba(255, 255, 255, 0.25);
-              background: rgba(255, 255, 255, 0.08);
+              border: 1px solid rgba(255, 255, 255, 0.3);
+              background: #1e293b;
               color: #ffffff;
-              font-size: 20px;
+              font-size: 22px;
               line-height: 1;
-              display: flex;
               align-items: center;
               justify-content: center;
               cursor: pointer;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
             }
           }
         `}</style>
@@ -290,10 +280,7 @@ export default function RootLayout({
 
         {/* Egen modal som håller Googles chattfönster */}
         <div id="ava-chat-modal">
-          <div id="ava-mobile-header">
-            <span>Ava</span>
-            <button id="ava-mobile-close" aria-label="Close chat">&times;</button>
-          </div>
+          <button id="ava-mobile-close" aria-label="Close chat">&times;</button>
           <div
             id="ava-chat-body"
             dangerouslySetInnerHTML={{
@@ -337,15 +324,18 @@ export default function RootLayout({
 
             function syncMobileViewportHeight() {
               const modal = document.getElementById("ava-chat-modal");
+              const closeBtn = document.getElementById("ava-mobile-close");
               if (!modal) return;
               if (window.innerWidth <= 640 && window.visualViewport) {
                 modal.style.height = Math.round(window.visualViewport.height) + "px";
                 modal.style.maxHeight = Math.round(window.visualViewport.height) + "px";
                 modal.style.top = Math.round(window.visualViewport.offsetTop) + "px";
+                if (closeBtn) closeBtn.style.top = Math.round(window.visualViewport.offsetTop + 10) + "px";
               } else {
                 modal.style.height = "";
                 modal.style.maxHeight = "";
                 modal.style.top = "";
+                if (closeBtn) closeBtn.style.top = "";
               }
             }
 
