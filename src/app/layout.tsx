@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   title: "Avazent | Nuclear energy",
   description:
     "Beyond advisory. Focused on outcomes. Strategy and execution support for nuclear programmes, projects, and investment decisions.",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
+  },
   openGraph: {
     title: "Avazent | Nuclear energy",
     description:
@@ -130,7 +135,7 @@ export default function RootLayout({
             animation: avaWave 2.5s ease-in-out infinite;
           }
 
-          /* Toggle between bot and close icon on desktop */
+          /* Toggle launcher to a close icon when open on desktop */
           #ava-launcher .ava-icon-close {
             display: none;
           }
@@ -175,11 +180,6 @@ export default function RootLayout({
             height: 100%;
           }
 
-          /* Mobile-only top-right close button so it never overlaps the send arrow */
-          #ava-mobile-close {
-            display: none;
-          }
-
           @media (max-width: 640px) {
             #ava-launcher {
               bottom: 20px;
@@ -207,25 +207,6 @@ export default function RootLayout({
               height: calc(100dvh - 16px);
               max-height: calc(100dvh - 16px);
               border-radius: 14px;
-            }
-            #ava-mobile-close {
-              display: flex !important;
-              position: fixed;
-              top: 18px;
-              right: 60px;
-              z-index: 99999;
-              width: 32px;
-              height: 32px;
-              border-radius: 50%;
-              border: 1px solid rgba(255, 255, 255, 0.3);
-              background: #1e293b;
-              color: #ffffff;
-              font-size: 20px;
-              line-height: 1;
-              align-items: center;
-              justify-content: center;
-              cursor: pointer;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
             }
           }
         `}</style>
@@ -272,30 +253,27 @@ export default function RootLayout({
           </div>
         </button>
 
-        {/* Chat modal */}
-        <div id="ava-chat-modal">
-          <button id="ava-mobile-close" aria-label="Close chat">&times;</button>
-          <div
-            style={{ width: "100%", height: "100%" }}
-            dangerouslySetInnerHTML={{
-              __html: `
-                <chat-messenger url-allowlist="*" color-scheme="dark">
-                  <chat-messenger-container
-                    chat-title="Ava"
-                    chat-title-icon="https://gstatic.com/dialogflow-console/common/assets/ccai-favicons/conversational_agents.png"
-                    enable-file-upload
-                    enable-audio-input
-                  >
-                    <chat-reset-session-button
-                      slot="titlebar-actions"
-                      title-text="Start new chat"
-                    ></chat-reset-session-button>
-                  </chat-messenger-container>
-                </chat-messenger>
-              `,
-            }}
-          />
-        </div>
+        {/* Chat modal (no floating mobile close button) */}
+        <div
+          id="ava-chat-modal"
+          dangerouslySetInnerHTML={{
+            __html: `
+              <chat-messenger url-allowlist="*" color-scheme="dark">
+                <chat-messenger-container
+                  chat-title="Ava"
+                  chat-title-icon="https://gstatic.com/dialogflow-console/common/assets/ccai-favicons/conversational_agents.png"
+                  enable-file-upload
+                  enable-audio-input
+                >
+                  <chat-reset-session-button
+                    slot="titlebar-actions"
+                    title-text="Start new chat"
+                  ></chat-reset-session-button>
+                </chat-messenger-container>
+              </chat-messenger>
+            `,
+          }}
+        />
 
         {/* Google CX Agent Studio Web Widget (Ava) */}
         <Script
@@ -318,7 +296,6 @@ export default function RootLayout({
 
             function syncModalToViewport() {
               const modal = document.getElementById("ava-chat-modal");
-              const closeBtn = document.getElementById("ava-mobile-close");
               if (!modal || !modal.classList.contains("open")) return;
               if (window.innerWidth <= 640 && window.visualViewport) {
                 const vh = Math.round(window.visualViewport.height);
@@ -326,12 +303,10 @@ export default function RootLayout({
                 modal.style.top = (top + 8) + "px";
                 modal.style.height = Math.max(240, vh - 16) + "px";
                 modal.style.maxHeight = Math.max(240, vh - 16) + "px";
-                if (closeBtn) closeBtn.style.top = (top + 18) + "px";
               } else {
                 modal.style.top = "";
                 modal.style.height = "";
                 modal.style.maxHeight = "";
-                if (closeBtn) closeBtn.style.top = "";
               }
             }
 
@@ -342,21 +317,14 @@ export default function RootLayout({
 
             document.addEventListener("click", (e) => {
               const launcher = e.target.closest("#ava-launcher");
-              const mobileClose = e.target.closest("#ava-mobile-close");
               const modal = document.getElementById("ava-chat-modal");
               const btn = document.getElementById("ava-launcher");
-              if (!modal || !btn) return;
+              if (!launcher || !modal || !btn) return;
 
-              if (launcher) {
-                const isOpen = modal.classList.toggle("open");
-                btn.classList.toggle("is-open", isOpen);
-                btn.setAttribute("aria-label", isOpen ? "Close chat" : "Chat with Ava");
-                if (isOpen) syncModalToViewport();
-              } else if (mobileClose) {
-                modal.classList.remove("open");
-                btn.classList.remove("is-open");
-                btn.setAttribute("aria-label", "Chat with Ava");
-              }
+              const isOpen = modal.classList.toggle("open");
+              btn.classList.toggle("is-open", isOpen);
+              btn.setAttribute("aria-label", isOpen ? "Close chat" : "Chat with Ava");
+              if (isOpen) syncModalToViewport();
             });
           `}
         </Script>
