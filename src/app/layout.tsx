@@ -53,7 +53,7 @@ export default function RootLayout({
           href="https://www.gstatic.com/chat-messenger/sdk/prod/v1.16/themes/chat-messenger-layout.css"
         />
 
-        {/* Animationer för den lilla Ava-boten */}
+        {/* Animationer och responsiv design för Ava */}
         <style>{`
           @keyframes avaFloat {
             0%, 100% { transform: translateY(0px); }
@@ -116,6 +116,32 @@ export default function RootLayout({
             transform-origin: 32px 14px;
             animation: avaWave 2.5s ease-in-out infinite;
           }
+
+          /* Mobilanpassning */
+          @media (max-width: 640px) {
+            #ava-widget-wrapper {
+              bottom: 12px !important;
+              right: 12px !important;
+              left: 12px !important;
+              max-width: calc(100vw - 24px);
+            }
+            chat-messenger {
+              --chat-messenger-chat-window-width: calc(100vw - 24px);
+              --chat-messenger-chat-window-height: 75vh;
+              --chat-messenger-chat-window-offset: 70px;
+            }
+            #ava-launcher {
+              bottom: 16px;
+              right: 16px;
+            }
+            .ava-tooltip {
+              display: none;
+            }
+            .ava-bot-circle {
+              width: 52px;
+              height: 52px;
+            }
+          }
         `}</style>
       </head>
       <body className={openSans.className}>
@@ -135,7 +161,7 @@ export default function RootLayout({
         <button id="ava-launcher" aria-label="Chat with Ava">
           <span className="ava-tooltip">Chat with Ava</span>
           <div className="ava-bot-circle">
-            <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               {/* Antenn */}
               <g className="ava-antenna">
                 <line x1="32" y1="14" x2="32" y2="6" stroke="#38bdf8" strokeWidth="3" strokeLinecap="round" />
@@ -189,6 +215,7 @@ export default function RootLayout({
         </Script>
 
         <div
+          id="ava-widget-wrapper"
           style={{ position: "fixed", bottom: "20px", right: "20px", zIndex: 9999 }}
           dangerouslySetInnerHTML={{
             __html: `
