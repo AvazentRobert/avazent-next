@@ -13,9 +13,9 @@ export const metadata: Metadata = {
   description:
     "Beyond advisory. Focused on outcomes. Strategy and execution support for nuclear programmes, projects, and investment decisions.",
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    icon: [{ url: "/favicon.ico?v=2", sizes: "any" }],
+    shortcut: "/favicon.ico?v=2",
+    apple: "/favicon.ico?v=2",
   },
   openGraph: {
     title: "Avazent | Nuclear energy",
@@ -37,6 +37,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Favicon (cache-busted) */}
+        <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+        <link rel="shortcut icon" href="/favicon.ico?v=2" />
+
         {/* Google Tag Manager */}
         <Script id="gtm-script" strategy="afterInteractive">
           {`
