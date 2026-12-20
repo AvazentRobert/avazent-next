@@ -178,7 +178,7 @@ export default function RootLayout({
           /* Mobilanpassning */
           @media (max-width: 640px) {
             #ava-launcher {
-              bottom: 42px;
+              bottom: 20px;
               right: 14px;
               gap: 8px;
             }
@@ -193,10 +193,10 @@ export default function RootLayout({
             #ava-chat-modal {
               right: 12px;
               left: 12px;
-              bottom: 108px;
+              bottom: 84px;
               width: auto;
-              height: 60dvh;
-              max-height: 460px;
+              height: 58dvh;
+              max-height: 440px;
             }
           }
         `}</style>
