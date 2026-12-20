@@ -180,14 +180,13 @@ export default function RootLayout({
             display: none;
           }
 
-          /* Mobilanpassning */
+          /* Mobilanpassning - alltid ovanför tangentbordet */
           @media (max-width: 640px) {
             #ava-launcher {
               bottom: 20px;
               right: 14px;
               gap: 8px;
             }
-            /* Dölj det nedre krysset på mobil när chatten är öppen så det aldrig täcker send-knappen */
             #ava-launcher.is-open {
               display: none !important;
             }
@@ -203,12 +202,12 @@ export default function RootLayout({
               top: 0;
               right: 0;
               left: 0;
-              bottom: 0;
+              bottom: auto;
               width: 100%;
-              height: 100dvh;
-              max-height: 100dvh;
-              border-radius: 0;
-              border: none;
+              height: 56dvh;
+              max-height: 460px;
+              border-radius: 0 0 16px 16px;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.15);
             }
             #ava-mobile-close {
               display: flex;
@@ -254,7 +253,6 @@ export default function RootLayout({
             </svg>
           </span>
           <div className="ava-bot-circle">
-            {/* Bot-ikon (när chatten är stängd) */}
             <svg className="ava-icon-bot" width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g className="ava-antenna">
                 <line x1="32" y1="14" x2="32" y2="6" stroke="#38bdf8" strokeWidth="3" strokeLinecap="round" />
@@ -268,7 +266,6 @@ export default function RootLayout({
               <rect x="9" y="26" width="5" height="10" rx="2.5" fill="#38bdf8" />
               <rect x="50" y="26" width="5" height="10" rx="2.5" fill="#38bdf8" />
             </svg>
-            {/* Kryss-ikon (när chatten är öppen på dator) */}
             <svg className="ava-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M18 6L6 18M6 6L18 18" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -319,6 +316,26 @@ export default function RootLayout({
               );
             });
 
+            // Anpassa höjden automatiskt efter mobilens tangentbord
+            function syncMobileViewportHeight() {
+              const modal = document.getElementById("ava-chat-modal");
+              if (!modal) return;
+              if (window.innerWidth <= 640 && window.visualViewport) {
+                modal.style.height = Math.round(window.visualViewport.height) + "px";
+                modal.style.maxHeight = Math.round(window.visualViewport.height) + "px";
+                modal.style.top = Math.round(window.visualViewport.offsetTop) + "px";
+              } else {
+                modal.style.height = "";
+                modal.style.maxHeight = "";
+                modal.style.top = "";
+              }
+            }
+
+            if (window.visualViewport) {
+              window.visualViewport.addEventListener("resize", syncMobileViewportHeight);
+              window.visualViewport.addEventListener("scroll", syncMobileViewportHeight);
+            }
+
             document.addEventListener("click", (e) => {
               const launcher = e.target.closest("#ava-launcher");
               const mobileClose = e.target.closest("#ava-mobile-close");
@@ -330,6 +347,7 @@ export default function RootLayout({
                 const isOpen = modal.classList.toggle("open");
                 btn.classList.toggle("is-open", isOpen);
                 btn.setAttribute("aria-label", isOpen ? "Close chat" : "Chat with Ava");
+                if (isOpen) syncMobileViewportHeight();
               } else if (mobileClose) {
                 modal.classList.remove("open");
                 btn.classList.remove("is-open");
