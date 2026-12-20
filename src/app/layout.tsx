@@ -72,7 +72,7 @@ export default function RootLayout({
             position: fixed;
             bottom: 24px;
             right: 24px;
-            z-index: 9998;
+            z-index: 10000;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -116,11 +116,6 @@ export default function RootLayout({
             transform-origin: 32px 14px;
             animation: avaWave 2.5s ease-in-out infinite;
           }
-          /* Dölj Googles standard-bubbla så bara vår animerade bot syns */
-          chat-messenger-chat-bubble::part(button) {
-            opacity: 0;
-            pointer-events: none;
-          }
         `}</style>
       </head>
       <body className={openSans.className}>
@@ -136,9 +131,9 @@ export default function RootLayout({
 
         {children}
 
-        {/* Egen animerad Ava-bot som öppnar chatten */}
+        {/* Egen animerad Ava-bot som öppnar/stänger chatten */}
         <button id="ava-launcher" aria-label="Chat with Ava">
-          <span className="ava-tooltip">Hi! Ask Ava ✨</span>
+          <span className="ava-tooltip">Chat with Ava</span>
           <div className="ava-bot-circle">
             <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               {/* Antenn */}
@@ -181,14 +176,11 @@ export default function RootLayout({
               );
             });
 
-            // Koppla klick på vår animerade bot till att öppna/stänga chatten
             document.addEventListener("click", (e) => {
               const btn = e.target.closest("#ava-launcher");
               if (!btn) return;
               const bubble = document.querySelector("chat-messenger-chat-bubble");
               if (bubble) {
-                bubble.open ? bubble.close() : bubble.open();
-                // Fallback: klicka på Googles interna knapp om open() saknas
                 const innerBtn = bubble.shadowRoot?.querySelector("button");
                 if (innerBtn) innerBtn.click();
               }
