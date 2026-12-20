@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Open_Sans } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const openSans = Open_Sans({
@@ -30,8 +31,67 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://www.gstatic.com/chat-messenger/sdk/prod/v1.16/themes/chat-messenger-default.css"
+        />
+        <link
+          rel="stylesheet"
+          href="https://www.gstatic.com/chat-messenger/sdk/prod/v1.16/themes/chat-messenger-layout.css"
+        />
+      </head>
       <body className={openSans.className}>
         {children}
+
+        {/* Google CX Agent Studio Web Widget (Ava) */}
+        <Script
+          src="https://www.gstatic.com/chat-messenger/sdk/prod/v1.16/chat-messenger.js"
+          strategy="afterInteractive"
+        />
+        <Script id="ava-chat-init" strategy="afterInteractive">
+          {`
+            window.addEventListener("chat-messenger-loaded", () => {
+              chatSdk.registerContext(
+                chatSdk.prebuilts.ces.createContext({
+                  deploymentName: "projects/2966850925/locations/eu/apps/39ef2038-b604-4c49-ac59-0d170b49b8d2/deployments/f6ff515a-03ae-4a2a-874e-6dec0a61d04c",
+                  tokenBroker: {
+                    enableTokenBroker: true,
+                    enableRecaptcha: false
+                  }
+                }),
+              );
+            });
+          `}
+        </Script>
+        <div
+          dangerouslySetInnerHTML={{
+            __html: `
+              <chat-messenger url-allowlist="*" color-scheme="dark">
+                <chat-messenger-container
+                  chat-title="Ava"
+                  chat-title-icon="https://gstatic.com/dialogflow-console/common/assets/ccai-favicons/conversational_agents.png"
+                  enable-file-upload
+                  enable-audio-input
+                >
+                  <chat-reset-session-button
+                    slot="titlebar-actions"
+                    title-text="Start new chat"
+                  ></chat-reset-session-button>
+                  <chat-toggle-dialog-button
+                    slot="titlebar-actions"
+                    title-text-expanded="Collapse"
+                    title-text-collapsed="Expand"
+                  ></chat-toggle-dialog-button>
+                  <chat-messenger-close-button
+                    slot="titlebar-actions"
+                    title-text="Close"
+                  ></chat-messenger-close-button>
+                </chat-messenger-container>
+              </chat-messenger>
+            `,
+          }}
+        />
       </body>
     </html>
   );
