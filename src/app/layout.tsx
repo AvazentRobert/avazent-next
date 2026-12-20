@@ -304,9 +304,12 @@ export default function RootLayout({
               if (window.innerWidth <= 640 && window.visualViewport) {
                 const vh = Math.round(window.visualViewport.height);
                 const top = Math.round(window.visualViewport.offsetTop);
+                const keyboardOpen = (window.innerHeight - vh) > 150;
+                // Lift the bottom of the chat box above the iOS Chrome accessory bar when typing
+                const bottomOffset = keyboardOpen ? 76 : 16;
                 modal.style.top = (top + 8) + "px";
-                modal.style.height = Math.max(240, vh - 16) + "px";
-                modal.style.maxHeight = Math.max(240, vh - 16) + "px";
+                modal.style.height = Math.max(220, vh - bottomOffset) + "px";
+                modal.style.maxHeight = Math.max(220, vh - bottomOffset) + "px";
               } else {
                 modal.style.top = "";
                 modal.style.height = "";
