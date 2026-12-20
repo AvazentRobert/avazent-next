@@ -149,7 +149,7 @@ export default function RootLayout({
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
           }
 
-          /* Vår egen responsiva behållare runt Googles chatt */
+          /* Vår egen responsiva modal med flexbox (ingen overlap!) */
           #ava-chat-modal {
             position: fixed;
             bottom: 96px;
@@ -164,23 +164,30 @@ export default function RootLayout({
             border: 1px solid rgba(255, 255, 255, 0.12);
             background: #141414;
             display: none;
+            flex-direction: column;
           }
           #ava-chat-modal.open {
-            display: block;
+            display: flex;
           }
-          #ava-chat-modal chat-messenger,
-          #ava-chat-modal chat-messenger-container {
+
+          /* Egen rubriklist på mobil så krysset aldrig täcker chatten */
+          #ava-mobile-header {
+            display: none;
+          }
+
+          #ava-chat-body {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+          }
+          #ava-chat-body chat-messenger,
+          #ava-chat-body chat-messenger-container {
             display: block;
             width: 100%;
             height: 100%;
           }
 
-          /* Stäng-knapp inne i chattrutan (dold på dator, synlig på mobil) */
-          #ava-mobile-close {
-            display: none;
-          }
-
-          /* Mobilanpassning - alltid ovanför tangentbordet */
+          /* Mobilanpassning */
           @media (max-width: 640px) {
             #ava-launcher {
               bottom: 20px;
@@ -204,25 +211,34 @@ export default function RootLayout({
               left: 0;
               bottom: auto;
               width: 100%;
-              height: 56dvh;
-              max-height: 460px;
-              border-radius: 0 0 16px 16px;
-              border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+              height: 100dvh;
+              max-height: 100dvh;
+              border-radius: 0;
+              border: none;
+            }
+            #ava-mobile-header {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              height: 46px;
+              padding: 0 14px;
+              background: #0f172a;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+              color: #ffffff;
+              font-size: 15px;
+              font-weight: 600;
+              flex-shrink: 0;
             }
             #ava-mobile-close {
-              display: flex;
-              position: absolute;
-              top: 10px;
-              right: 54px;
-              z-index: 10002;
-              width: 34px;
-              height: 34px;
+              width: 32px;
+              height: 32px;
               border-radius: 50%;
               border: 1px solid rgba(255, 255, 255, 0.25);
-              background: rgba(30, 41, 59, 0.92);
+              background: rgba(255, 255, 255, 0.08);
               color: #ffffff;
               font-size: 20px;
               line-height: 1;
+              display: flex;
               align-items: center;
               justify-content: center;
               cursor: pointer;
@@ -274,9 +290,12 @@ export default function RootLayout({
 
         {/* Egen modal som håller Googles chattfönster */}
         <div id="ava-chat-modal">
-          <button id="ava-mobile-close" aria-label="Close chat">&times;</button>
+          <div id="ava-mobile-header">
+            <span>Ava</span>
+            <button id="ava-mobile-close" aria-label="Close chat">&times;</button>
+          </div>
           <div
-            style={{ width: "100%", height: "100%" }}
+            id="ava-chat-body"
             dangerouslySetInnerHTML={{
               __html: `
                 <chat-messenger url-allowlist="*" color-scheme="dark">
@@ -316,7 +335,6 @@ export default function RootLayout({
               );
             });
 
-            // Anpassa höjden automatiskt efter mobilens tangentbord
             function syncMobileViewportHeight() {
               const modal = document.getElementById("ava-chat-modal");
               if (!modal) return;
