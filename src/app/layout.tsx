@@ -184,13 +184,13 @@ export default function RootLayout({
             height: 100%;
           }
 
+          /* Mobile: compact upper-screen window so the keyboard never overlaps the send button */
           @media (max-width: 640px) {
             #ava-launcher {
               bottom: 20px;
               right: 14px;
               gap: 8px;
             }
-            /* Hide the bottom-right launcher when chat is open on mobile */
             #ava-launcher.is-open {
               display: none !important;
             }
@@ -203,14 +203,14 @@ export default function RootLayout({
               height: 50px;
             }
             #ava-chat-modal {
-              left: 8px;
-              right: 8px;
-              top: 8px;
+              left: 10px;
+              right: 10px;
+              top: 12px;
               bottom: auto;
               width: auto;
-              height: calc(100dvh - 16px);
-              max-height: calc(100dvh - 16px);
-              border-radius: 14px;
+              height: 52dvh;
+              max-height: 380px;
+              border-radius: 16px;
             }
           }
         `}</style>
@@ -257,7 +257,7 @@ export default function RootLayout({
           </div>
         </button>
 
-        {/* Chat modal (no floating mobile close button) */}
+        {/* Chat modal */}
         <div
           id="ava-chat-modal"
           dangerouslySetInnerHTML={{
@@ -298,30 +298,6 @@ export default function RootLayout({
               );
             });
 
-            function syncModalToViewport() {
-              const modal = document.getElementById("ava-chat-modal");
-              if (!modal || !modal.classList.contains("open")) return;
-              if (window.innerWidth <= 640 && window.visualViewport) {
-                const vh = Math.round(window.visualViewport.height);
-                const top = Math.round(window.visualViewport.offsetTop);
-                const keyboardOpen = (window.innerHeight - vh) > 150;
-                // Lift the bottom of the chat box above the iOS Chrome accessory bar when typing
-                const bottomOffset = keyboardOpen ? 76 : 16;
-                modal.style.top = (top + 8) + "px";
-                modal.style.height = Math.max(220, vh - bottomOffset) + "px";
-                modal.style.maxHeight = Math.max(220, vh - bottomOffset) + "px";
-              } else {
-                modal.style.top = "";
-                modal.style.height = "";
-                modal.style.maxHeight = "";
-              }
-            }
-
-            if (window.visualViewport) {
-              window.visualViewport.addEventListener("resize", syncModalToViewport);
-              window.visualViewport.addEventListener("scroll", syncModalToViewport);
-            }
-
             document.addEventListener("click", (e) => {
               const launcher = e.target.closest("#ava-launcher");
               const modal = document.getElementById("ava-chat-modal");
@@ -331,7 +307,6 @@ export default function RootLayout({
               const isOpen = modal.classList.toggle("open");
               btn.classList.toggle("is-open", isOpen);
               btn.setAttribute("aria-label", isOpen ? "Close chat" : "Chat with Ava");
-              if (isOpen) syncModalToViewport();
             });
           `}
         </Script>
