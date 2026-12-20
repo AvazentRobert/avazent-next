@@ -69,7 +69,7 @@ export default function RootLayout({
             75% { transform: rotate(18deg); }
           }
           @keyframes avaTwinkle {
-            0%, 100% { opacity: 0.9; transform: scale(1); }
+            0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.4; transform: scale(0.75); }
           }
 
@@ -110,6 +110,7 @@ export default function RootLayout({
             animation: avaTwinkle 2s ease-in-out infinite;
           }
           .ava-bot-circle {
+            position: relative;
             width: 60px;
             height: 60px;
             border-radius: 50%;
@@ -119,6 +120,16 @@ export default function RootLayout({
             display: flex;
             align-items: center;
             justify-content: center;
+          }
+          /* Liten blinkande stjärn-badge på boten (syns på mobil) */
+          .ava-mobile-sparkle {
+            display: none;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            animation: avaTwinkle 2s ease-in-out infinite;
+            pointer-events: none;
+            filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.7));
           }
           .ava-eye {
             transform-origin: center;
@@ -134,8 +145,9 @@ export default function RootLayout({
             display: none;
           }
           #ava-launcher.is-open .ava-icon-bot,
-          #ava-launcher.is-open .ava-tooltip {
-            display: none;
+          #ava-launcher.is-open .ava-tooltip,
+          #ava-launcher.is-open .ava-mobile-sparkle {
+            display: none !important;
           }
           #ava-launcher.is-open .ava-icon-close {
             display: block;
@@ -206,6 +218,9 @@ export default function RootLayout({
             .ava-tooltip {
               display: none;
             }
+            .ava-mobile-sparkle {
+              display: block;
+            }
             .ava-bot-circle {
               width: 52px;
               height: 52px;
@@ -244,6 +259,11 @@ export default function RootLayout({
             </svg>
           </span>
           <div className="ava-bot-circle">
+            {/* Blinkande guldgula stjärnor uppe på boten i mobilläge */}
+            <svg className="ava-mobile-sparkle" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="#fde047" />
+              <path d="M19 14L19.9 17.1L23 18L19.9 18.9L19 22L18.1 18.9L15 18L18.1 17.1L19 14Z" fill="#fbbf24" />
+            </svg>
             {/* Bot-ikon (när chatten är stängd) */}
             <svg className="ava-icon-bot" width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g className="ava-antenna">
