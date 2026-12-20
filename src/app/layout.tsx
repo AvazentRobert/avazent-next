@@ -117,18 +117,22 @@ export default function RootLayout({
             animation: avaWave 2.5s ease-in-out infinite;
           }
 
-          /* Mobilanpassning */
+          #ava-widget-wrapper {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+          }
+
+          /* Mobilanpassning - håll widgeten rakt ovanför högra hörnet */
           @media (max-width: 640px) {
             #ava-widget-wrapper {
-              bottom: 12px !important;
-              right: 12px !important;
-              left: 12px !important;
-              max-width: calc(100vw - 24px);
+              bottom: 16px;
+              right: 16px;
             }
             chat-messenger {
-              --chat-messenger-chat-window-width: calc(100vw - 24px);
-              --chat-messenger-chat-window-height: 75vh;
-              --chat-messenger-chat-window-offset: 70px;
+              --chat-messenger-chat-window-width: min(360px, calc(100vw - 32px));
+              --chat-messenger-chat-window-height: min(600px, calc(100dvh - 110px));
             }
             #ava-launcher {
               bottom: 16px;
@@ -216,7 +220,6 @@ export default function RootLayout({
 
         <div
           id="ava-widget-wrapper"
-          style={{ position: "fixed", bottom: "20px", right: "20px", zIndex: 9999 }}
           dangerouslySetInnerHTML={{
             __html: `
               <chat-messenger url-allowlist="*" color-scheme="dark">
