@@ -124,15 +124,16 @@ export default function RootLayout({
             z-index: 9999;
           }
 
-          /* Mobilanpassning - håll widgeten rakt ovanför högra hörnet */
+          /* Mobilanpassning */
           @media (max-width: 640px) {
             #ava-widget-wrapper {
               bottom: 16px;
               right: 16px;
             }
-            chat-messenger {
-              --chat-messenger-chat-window-width: min(360px, calc(100vw - 32px));
-              --chat-messenger-chat-window-height: min(600px, calc(100dvh - 110px));
+            chat-messenger-container {
+              height: 62dvh !important;
+              max-height: 460px !important;
+              width: min(340px, calc(100vw - 32px)) !important;
             }
             #ava-launcher {
               bottom: 16px;
