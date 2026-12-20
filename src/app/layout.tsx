@@ -175,30 +175,7 @@ export default function RootLayout({
             height: 100%;
           }
 
-          /* Extra tydlig stäng-knapp uppe i högra hörnet av modalen */
-          #ava-modal-close {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            z-index: 10001;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: rgba(15, 23, 42, 0.9);
-            color: #ffffff;
-            font-size: 20px;
-            line-height: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-          }
-          #ava-modal-close:hover {
-            background: rgba(56, 189, 248, 0.25);
-          }
-
-          /* Mobilanpassning - behåll "Chat with Ava" + blinkande stjärnor över sidfoten */
+          /* Mobilanpassning */
           @media (max-width: 640px) {
             #ava-launcher {
               bottom: 42px;
@@ -216,10 +193,10 @@ export default function RootLayout({
             #ava-chat-modal {
               right: 12px;
               left: 12px;
-              bottom: 104px;
+              bottom: 108px;
               width: auto;
-              height: 62dvh;
-              max-height: 480px;
+              height: 60dvh;
+              max-height: 460px;
             }
           }
         `}</style>
@@ -269,29 +246,26 @@ export default function RootLayout({
         </button>
 
         {/* Egen modal som håller Googles chattfönster */}
-        <div id="ava-chat-modal">
-          <button id="ava-modal-close" aria-label="Close chat">&times;</button>
-          <div
-            style={{ width: "100%", height: "100%" }}
-            dangerouslySetInnerHTML={{
-              __html: `
-                <chat-messenger url-allowlist="*" color-scheme="dark">
-                  <chat-messenger-container
-                    chat-title="Ava"
-                    chat-title-icon="https://gstatic.com/dialogflow-console/common/assets/ccai-favicons/conversational_agents.png"
-                    enable-file-upload
-                    enable-audio-input
-                  >
-                    <chat-reset-session-button
-                      slot="titlebar-actions"
-                      title-text="Start new chat"
-                    ></chat-reset-session-button>
-                  </chat-messenger-container>
-                </chat-messenger>
-              `,
-            }}
-          />
-        </div>
+        <div
+          id="ava-chat-modal"
+          dangerouslySetInnerHTML={{
+            __html: `
+              <chat-messenger url-allowlist="*" color-scheme="dark">
+                <chat-messenger-container
+                  chat-title="Ava"
+                  chat-title-icon="https://gstatic.com/dialogflow-console/common/assets/ccai-favicons/conversational_agents.png"
+                  enable-file-upload
+                  enable-audio-input
+                >
+                  <chat-reset-session-button
+                    slot="titlebar-actions"
+                    title-text="Start new chat"
+                  ></chat-reset-session-button>
+                </chat-messenger-container>
+              </chat-messenger>
+            `,
+          }}
+        />
 
         {/* Google CX Agent Studio Web Widget (Ava) */}
         <Script
@@ -314,20 +288,13 @@ export default function RootLayout({
 
             document.addEventListener("click", (e) => {
               const launcher = e.target.closest("#ava-launcher");
-              const closeBtn = e.target.closest("#ava-modal-close");
               const modal = document.getElementById("ava-chat-modal");
               const btn = document.getElementById("ava-launcher");
-              if (!modal || !btn) return;
+              if (!launcher || !modal || !btn) return;
 
-              if (launcher) {
-                const isOpen = modal.classList.toggle("open");
-                btn.classList.toggle("is-open", isOpen);
-                btn.setAttribute("aria-label", isOpen ? "Close chat" : "Chat with Ava");
-              } else if (closeBtn) {
-                modal.classList.remove("open");
-                btn.classList.remove("is-open");
-                btn.setAttribute("aria-label", "Chat with Ava");
-              }
+              const isOpen = modal.classList.toggle("open");
+              btn.classList.toggle("is-open", isOpen);
+              btn.setAttribute("aria-label", isOpen ? "Close chat" : "Chat with Ava");
             });
           `}
         </Script>
