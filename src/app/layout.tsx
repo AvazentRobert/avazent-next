@@ -69,26 +69,28 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               <chat-messenger url-allowlist="*" color-scheme="dark">
-                <chat-messenger-container
-                  chat-title="Ava"
-                  chat-title-icon="https://gstatic.com/dialogflow-console/common/assets/ccai-favicons/conversational_agents.png"
-                  enable-file-upload
-                  enable-audio-input
-                >
-                  <chat-reset-session-button
-                    slot="titlebar-actions"
-                    title-text="Start new chat"
-                  ></chat-reset-session-button>
-                  <chat-toggle-dialog-button
-                    slot="titlebar-actions"
-                    title-text-expanded="Collapse"
-                    title-text-collapsed="Expand"
-                  ></chat-toggle-dialog-button>
-                  <chat-messenger-close-button
-                    slot="titlebar-actions"
-                    title-text="Close"
-                  ></chat-messenger-close-button>
-                </chat-messenger-container>
+                <chat-messenger-chat-bubble chat-title="Ava">
+                  <chat-messenger-container
+                    chat-title="Ava"
+                    chat-title-icon="https://gstatic.com/dialogflow-console/common/assets/ccai-favicons/conversational_agents.png"
+                    enable-file-upload
+                    enable-audio-input
+                  >
+                    <chat-reset-session-button
+                      slot="titlebar-actions"
+                      title-text="Start new chat"
+                    ></chat-reset-session-button>
+                    <chat-toggle-dialog-button
+                      slot="titlebar-actions"
+                      title-text-expanded="Collapse"
+                      title-text-collapsed="Expand"
+                    ></chat-toggle-dialog-button>
+                    <chat-messenger-close-button
+                      slot="titlebar-actions"
+                      title-text="Close"
+                    ></chat-messenger-close-button>
+                  </chat-messenger-container>
+                </chat-messenger-chat-bubble>
               </chat-messenger>
             `,
           }}
