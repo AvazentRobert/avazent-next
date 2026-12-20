@@ -16,14 +16,6 @@ export default function HomePage() {
         </div>
 
         <h2>Beyond advisory. Focused on outcomes.</h2>
-
-        <a
-          className="cta"
-          href="mailto:go@avazent.com?subject=Start%20a%20conversation%20with%20Avazent"
-          aria-label="Start a conversation with Avazent"
-        >
-          Start a conversation
-        </a>
       </div>
 
       <footer>
