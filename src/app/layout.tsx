@@ -68,6 +68,10 @@ export default function RootLayout({
             25% { transform: rotate(-18deg); }
             75% { transform: rotate(18deg); }
           }
+          @keyframes avaTwinkle {
+            0%, 100% { opacity: 0.9; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.75); }
+          }
 
           #ava-launcher {
             position: fixed;
@@ -97,6 +101,13 @@ export default function RootLayout({
             border: 1px solid rgba(255, 255, 255, 0.15);
             white-space: nowrap;
             backdrop-filter: blur(8px);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+          }
+          .ava-sparkle {
+            display: inline-block;
+            animation: avaTwinkle 2s ease-in-out infinite;
           }
           .ava-bot-circle {
             width: 60px;
@@ -116,6 +127,25 @@ export default function RootLayout({
           .ava-antenna {
             transform-origin: 32px 14px;
             animation: avaWave 2.5s ease-in-out infinite;
+          }
+
+          /* Växla mellan bot-ikon och kryss-ikon när chatten är öppen */
+          #ava-launcher .ava-icon-close {
+            display: none;
+          }
+          #ava-launcher.is-open .ava-icon-bot,
+          #ava-launcher.is-open .ava-tooltip {
+            display: none;
+          }
+          #ava-launcher.is-open .ava-icon-close {
+            display: block;
+          }
+          #ava-launcher.is-open {
+            animation: none;
+          }
+          #ava-launcher.is-open .ava-bot-circle {
+            border-color: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
           }
 
           /* Vår egen responsiva behållare runt Googles chatt */
@@ -142,6 +172,29 @@ export default function RootLayout({
             display: block;
             width: 100%;
             height: 100%;
+          }
+
+          /* Extra tydlig stäng-knapp uppe i högra hörnet av modalen */
+          #ava-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10001;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(15, 23, 42, 0.9);
+            color: #ffffff;
+            font-size: 20px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+          }
+          #ava-modal-close:hover {
+            background: rgba(56, 189, 248, 0.25);
           }
 
           /* Mobilanpassning */
@@ -183,9 +236,16 @@ export default function RootLayout({
 
         {/* Egen animerad Ava-bot som öppnar/stänger chatten */}
         <button id="ava-launcher" aria-label="Chat with Ava">
-          <span className="ava-tooltip">Chat with Ava</span>
+          <span className="ava-tooltip">
+            Chat with Ava
+            <svg className="ava-sparkle" width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z" fill="#fde047" />
+              <path d="M19 14L19.9 17.1L23 18L19.9 18.9L19 22L18.1 18.9L15 18L18.1 17.1L19 14Z" fill="#fbbf24" />
+            </svg>
+          </span>
           <div className="ava-bot-circle">
-            <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            {/* Bot-ikon (när chatten är stängd) */}
+            <svg className="ava-icon-bot" width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g className="ava-antenna">
                 <line x1="32" y1="14" x2="32" y2="6" stroke="#38bdf8" strokeWidth="3" strokeLinecap="round" />
                 <circle cx="32" cy="5" r="3.5" fill="#7dd3fc" />
@@ -198,30 +258,37 @@ export default function RootLayout({
               <rect x="9" y="26" width="5" height="10" rx="2.5" fill="#38bdf8" />
               <rect x="50" y="26" width="5" height="10" rx="2.5" fill="#38bdf8" />
             </svg>
+            {/* Kryss-ikon (när chatten är öppen) */}
+            <svg className="ava-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 6L6 18M6 6L18 18" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
         </button>
 
         {/* Egen modal som håller Googles chattfönster */}
-        <div
-          id="ava-chat-modal"
-          dangerouslySetInnerHTML={{
-            __html: `
-              <chat-messenger url-allowlist="*" color-scheme="dark">
-                <chat-messenger-container
-                  chat-title="Ava"
-                  chat-title-icon="https://gstatic.com/dialogflow-console/common/assets/ccai-favicons/conversational_agents.png"
-                  enable-file-upload
-                  enable-audio-input
-                >
-                  <chat-reset-session-button
-                    slot="titlebar-actions"
-                    title-text="Start new chat"
-                  ></chat-reset-session-button>
-                </chat-messenger-container>
-              </chat-messenger>
-            `,
-          }}
-        />
+        <div id="ava-chat-modal">
+          <button id="ava-modal-close" aria-label="Close chat">&times;</button>
+          <div
+            style={{ width: "100%", height: "100%" }}
+            dangerouslySetInnerHTML={{
+              __html: `
+                <chat-messenger url-allowlist="*" color-scheme="dark">
+                  <chat-messenger-container
+                    chat-title="Ava"
+                    chat-title-icon="https://gstatic.com/dialogflow-console/common/assets/ccai-favicons/conversational_agents.png"
+                    enable-file-upload
+                    enable-audio-input
+                  >
+                    <chat-reset-session-button
+                      slot="titlebar-actions"
+                      title-text="Start new chat"
+                    ></chat-reset-session-button>
+                  </chat-messenger-container>
+                </chat-messenger>
+              `,
+            }}
+          />
+        </div>
 
         {/* Google CX Agent Studio Web Widget (Ava) */}
         <Script
@@ -243,10 +310,21 @@ export default function RootLayout({
             });
 
             document.addEventListener("click", (e) => {
-              const btn = e.target.closest("#ava-launcher");
-              if (!btn) return;
+              const launcher = e.target.closest("#ava-launcher");
+              const closeBtn = e.target.closest("#ava-modal-close");
               const modal = document.getElementById("ava-chat-modal");
-              if (modal) modal.classList.toggle("open");
+              const btn = document.getElementById("ava-launcher");
+              if (!modal || !btn) return;
+
+              if (launcher) {
+                const isOpen = modal.classList.toggle("open");
+                btn.classList.toggle("is-open", isOpen);
+                btn.setAttribute("aria-label", isOpen ? "Close chat" : "Chat with Ava");
+              } else if (closeBtn) {
+                modal.classList.remove("open");
+                btn.classList.remove("is-open");
+                btn.setAttribute("aria-label", "Chat with Ava");
+              }
             });
           `}
         </Script>
