@@ -124,15 +124,22 @@ export default function RootLayout({
             z-index: 9999;
           }
 
-          /* Mobilanpassning */
+          /* Mobilanpassning - styr hela bubblan och fönstret */
           @media (max-width: 640px) {
             #ava-widget-wrapper {
+              position: fixed;
               bottom: 16px;
               right: 16px;
+              z-index: 9999;
+            }
+            chat-messenger-chat-bubble {
+              --chat-messenger-window-height: 60dvh !important;
+              --chat-messenger-window-max-height: 440px !important;
+              --chat-messenger-window-width: min(340px, calc(100vw - 32px)) !important;
             }
             chat-messenger-container {
-              height: 62dvh !important;
-              max-height: 460px !important;
+              height: 60dvh !important;
+              max-height: 440px !important;
               width: min(340px, calc(100vw - 32px)) !important;
             }
             #ava-launcher {
