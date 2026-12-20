@@ -52,6 +52,76 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://www.gstatic.com/chat-messenger/sdk/prod/v1.16/themes/chat-messenger-layout.css"
         />
+
+        {/* Animationer för den lilla Ava-boten */}
+        <style>{`
+          @keyframes avaFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+          }
+          @keyframes avaBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.1); }
+          }
+          @keyframes avaWave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-18deg); }
+            75% { transform: rotate(18deg); }
+          }
+          #ava-launcher {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            padding: 0;
+            animation: avaFloat 3.2s ease-in-out infinite;
+          }
+          #ava-launcher:hover {
+            transform: scale(1.06);
+          }
+          .ava-tooltip {
+            background: rgba(17, 24, 39, 0.92);
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            white-space: nowrap;
+            backdrop-filter: blur(8px);
+          }
+          .ava-bot-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 2px solid #38bdf8;
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .ava-eye {
+            transform-origin: center;
+            animation: avaBlink 4s infinite;
+          }
+          .ava-antenna {
+            transform-origin: 32px 14px;
+            animation: avaWave 2.5s ease-in-out infinite;
+          }
+          /* Dölj Googles standard-bubbla så bara vår animerade bot syns */
+          chat-messenger-chat-bubble::part(button) {
+            opacity: 0;
+            pointer-events: none;
+          }
+        `}</style>
       </head>
       <body className={openSans.className}>
         {/* Google Tag Manager (noscript) */}
@@ -65,6 +135,32 @@ export default function RootLayout({
         </noscript>
 
         {children}
+
+        {/* Egen animerad Ava-bot som öppnar chatten */}
+        <button id="ava-launcher" aria-label="Chat with Ava">
+          <span className="ava-tooltip">Hi! Ask Ava ✨</span>
+          <div className="ava-bot-circle">
+            <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Antenn */}
+              <g className="ava-antenna">
+                <line x1="32" y1="14" x2="32" y2="6" stroke="#38bdf8" strokeWidth="3" strokeLinecap="round" />
+                <circle cx="32" cy="5" r="3.5" fill="#7dd3fc" />
+              </g>
+              {/* Huvud */}
+              <rect x="14" y="16" width="36" height="30" rx="12" fill="#e0f2fe" stroke="#38bdf8" strokeWidth="2.5" />
+              {/* Skärm/Ansikte */}
+              <rect x="20" y="23" width="24" height="16" rx="7" fill="#0f172a" />
+              {/* Ögon som blinkar */}
+              <ellipse className="ava-eye" cx="27" cy="30" rx="2.8" ry="3.4" fill="#38bdf8" />
+              <ellipse className="ava-eye" cx="37" cy="30" rx="2.8" ry="3.4" fill="#38bdf8" />
+              {/* Litet leende */}
+              <path d="M28 35.5C29.5 37 34.5 37 36 35.5" stroke="#7dd3fc" strokeWidth="2" strokeLinecap="round" />
+              {/* Öron / sidor */}
+              <rect x="9" y="26" width="5" height="10" rx="2.5" fill="#38bdf8" />
+              <rect x="50" y="26" width="5" height="10" rx="2.5" fill="#38bdf8" />
+            </svg>
+          </div>
+        </button>
 
         {/* Google CX Agent Studio Web Widget (Ava) */}
         <Script
@@ -84,8 +180,22 @@ export default function RootLayout({
                 }),
               );
             });
+
+            // Koppla klick på vår animerade bot till att öppna/stänga chatten
+            document.addEventListener("click", (e) => {
+              const btn = e.target.closest("#ava-launcher");
+              if (!btn) return;
+              const bubble = document.querySelector("chat-messenger-chat-bubble");
+              if (bubble) {
+                bubble.open ? bubble.close() : bubble.open();
+                // Fallback: klicka på Googles interna knapp om open() saknas
+                const innerBtn = bubble.shadowRoot?.querySelector("button");
+                if (innerBtn) innerBtn.click();
+              }
+            });
           `}
         </Script>
+
         <div
           style={{ position: "fixed", bottom: "20px", right: "20px", zIndex: 9999 }}
           dangerouslySetInnerHTML={{
